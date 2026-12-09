@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Add and verify a separate limited demo AI allowance shared by chat and coach
+
 - [x] Save daily investment counts (demo buys and real holdings) and add Creator history; demo buy persisted and daily count verified, 12 tests passed
 - [ ] Verify daily history inside the signed-in Creator dashboard — awaiting a confirmed owner account and private code
 
@@ -22,6 +24,6 @@
 - [ ] Verify signed-in Creator access — awaiting a confirmed owner account and private code
 - [x] Deep code-level security review of account, database, AI and request boundaries
 - [x] Fix verified deeper review findings and run security regression checks
-- [ ] Decide whether to restrict demo AI to signed-in accounts — anonymous demo access remains intentionally available with quotas
+- [x] Allow demo AI with a separate smaller durable allowance
 - [ ] Publish deeper security fixes — awaiting explicit republish request
 

@@ -104,7 +104,7 @@ function CoachPage() {
           res.status === 401
             ? "Sign in with a real account to use the AI coach."
             : res.status === 429
-            ? "The coach is rate-limited right now — try again in a moment."
+             ? data.error || "The coach is rate-limited right now — try again in a moment."
             : res.status === 402
               ? "AI credits are exhausted for this workspace."
               : data.error || "Something went wrong. Please try again.",

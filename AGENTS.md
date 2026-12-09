@@ -11,6 +11,7 @@
 
 - Creator data endpoints require a verified account with an immutable database role and a user-bound signed pass; browser roles only control presentation.
 - Public demo AI and quotes use durable request quotas; AI also has a global spend budget, bounded JSON inputs, output tokens, and tool steps.
+- Chat and coach share isolated durable demo-network and demo-global AI buckets; verified account IDs use separate account buckets so anonymous trials cannot drain account allowances.
 - Security dependency overrides keep patched transitive libraries without replacing the framework bootstrap.
 - Chat accepts only bounded text history; chart tool parts remain local to prevent arbitrary downloads and forged tool-result replay.
 - Private query caches are cleared on identity transitions and scoped by user ID; alert storage separates real identities from demo data.

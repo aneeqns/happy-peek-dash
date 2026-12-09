@@ -25,11 +25,9 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { enforcePublicQuota, readLimitedJson } = await import('@/lib/request-security.server');
-        const { verifiedRequestUser: requireUser } = await import('@/lib/request-security.server');
-        if (!(await requireUser())) return new Response('Sign in to use the AI assistant.', { status: 401 });
+        const { enforceAIQuota, readLimitedJson } = await import('@/lib/request-security.server');
         try {
-          const denied = await enforcePublicQuota('ai', request);
+          const denied = await enforceAIQuota(request);
           if (denied) return denied;
         } catch { return new Response('Request protection is temporarily unavailable.', { status: 503 }); }
         let messages: UIMessage[];

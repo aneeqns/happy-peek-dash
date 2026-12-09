@@ -1,6 +1,6 @@
 import { getRequest } from '@tanstack/react-start/server';
 import { createClient } from '@supabase/supabase-js';
-import { REQUEST_LIMITS, sameOriginRequest } from './security-rules';
+import { consumeAIAllowance, REQUEST_LIMITS, sameOriginRequest } from './security-rules';
 
 export async function consumeQuota(bucket: string, limit: number, seconds: number) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
@@ -26,6 +26,26 @@ export async function enforcePublicQuota(kind: 'ai' | 'quotes', request = getReq
     return new Response('AI usage limit reached. Please try again later.', { status: 429 });
   }
   return null;
+}
+
+/** Anonymous callers can only spend the isolated demo budget, never the account budget. */
+export async function enforceAIQuota(request: Request) {
+  if (!sameOriginRequest(request)) return new Response('Forbidden', { status: 403 });
+  const authorization = request.headers.get('authorization');
+  const user = authorization ? await verifiedRequestUser() : null;
+  if (authorization && !user) return new Response('Your sign-in has expired. Please sign in again.', { status: 401 });
+  const demo = request.headers.get('x-uptrend-ai-mode') === 'demo' || !user;
+  const network = request.headers.get('cf-connecting-ip') ?? 'shared';
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(network));
+  const networkKey = [...new Uint8Array(hash)].map(v => v.toString(16).padStart(2, '0')).join('');
+  const denied = await consumeAIAllowance(demo ? null : user?.id ?? null, networkKey, consumeQuota);
+  if (!denied) return null;
+  const message = demo
+    ? denied.bucket === 'ai:demo:global'
+      ? 'The demo AI allowance is busy. Please try again in an hour, or sign in with a real account.'
+      : 'You have used your 3 demo AI requests for today across chat and coach. Try again after the 24-hour allowance resets, or sign in with a real account. Demo limits are shared on your network.'
+    : 'AI usage limit reached. Please try again later.';
+  return new Response(message, { status: 429, headers: { 'Retry-After': String(denied.seconds), 'Cache-Control': 'private, no-store' } });
 }
 
 export async function readLimitedJson(request: Request, maxBytes: number): Promise<unknown> {

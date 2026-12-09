@@ -24,12 +24,10 @@ export const Route = createFileRoute("/api/coach")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { enforcePublicQuota, readLimitedJson, verifiedRequestUser } = await import('@/lib/request-security.server');
-        const { verifiedRequestUser: requireUser } = await import('@/lib/request-security.server');
-        if (!(await requireUser())) return Response.json({ error: 'Sign in to use the AI coach.' }, { status: 401 });
+        const { enforceAIQuota, readLimitedJson, verifiedRequestUser } = await import('@/lib/request-security.server');
         try {
-          const denied = await enforcePublicQuota('ai', request);
-          if (denied) return denied;
+          const denied = await enforceAIQuota(request);
+          if (denied) return Response.json({ error: await denied.text() }, { status: denied.status, headers: denied.headers });
         } catch { return Response.json({ error: 'Request protection is temporarily unavailable.' }, { status: 503 }); }
         let body;
         try { body = coachRequestSchema.parse(await readLimitedJson(request, 20000)); }
