@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_holder: string
           account_number: string
@@ -53,6 +54,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           expires_at: string
           token_hash: string
@@ -72,6 +74,7 @@ export type Database = {
           real_holdings: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           demo_buys?: number
@@ -97,6 +100,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_cost: number
           created_at?: string
@@ -126,6 +130,7 @@ export type Database = {
           source: string
           source_key: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           recorded_at?: string
@@ -149,6 +154,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -173,6 +179,7 @@ export type Database = {
           expires_at: string
           hits: number
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           expires_at: string
@@ -191,6 +198,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
