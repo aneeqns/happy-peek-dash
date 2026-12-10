@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Add and verify a separate limited demo AI allowance shared by chat and coach
+- [x] Add and verify a separate limited demo AI allowance shared by chat and coach (verified live: 3 answers, then blocked in coach and chat)
 
 - [x] Save daily investment counts (demo buys and real holdings) and add Creator history; demo buy persisted and daily count verified, 12 tests passed
 - [ ] Verify daily history inside the signed-in Creator dashboard — awaiting a confirmed owner account and private code
